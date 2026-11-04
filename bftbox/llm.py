@@ -62,6 +62,13 @@ class OpenAIProducer:
         if config.LLM_JSON_MODE:
             body["response_format"] = {"type": "json_object"}
         r = httpx.post(f"{self.base_url}/chat/completions", json=body, timeout=self.timeout,
-                       headers={"Authorization": f"Bearer {key}"})
+                       headers={"Authorization": f"Bearer {key}",
+                                "X-Hermes-Feature": "poh-bft-box/iteration"})   # ADR 0016
         r.raise_for_status()
-        return parse_json(r.json()["choices"][0]["message"]["content"])
+        data = r.json()
+        usage = data.get("usage") or {}
+        if usage.get("prompt_tokens") is not None:
+            print(f"llm-usage service=poh-bft-box feature=poh-bft-box/iteration model={self.model}"
+                  f" input_tokens={usage.get('prompt_tokens', 0)} output_tokens={usage.get('completion_tokens', 0)}"
+                  f" cache_read_tokens=0", flush=True)
+        return parse_json(data["choices"][0]["message"]["content"])

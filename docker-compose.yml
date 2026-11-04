@@ -10,9 +10,9 @@ x-box: &box
   environment: &box-env
     DATABASE_URL: postgresql://${POSTGRES_USER:-box}:${POSTGRES_PASSWORD:?задайте POSTGRES_PASSWORD в .env}@postgres:5432/box
     TEMPORAL_ADDRESS: temporal:7233
-    LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+    LLM_BASE_URL: ${LLM_BASE_URL:-http://127.0.0.1:8642/p/bft-ai/v1}
     LLM_API_KEY: ${LLM_API_KEY:-}
-    LLM_MODEL: ${LLM_MODEL:-gpt-4o}
+    LLM_MODEL: ${LLM_MODEL:-glm-5.3}
     BOX_TOKENS: ${BOX_TOKENS:?задайте BOX_TOKENS в .env, например hermes:секрет,ui:секрет}
     BOX_ADMINS: ${BOX_ADMINS:-ui}
     TEMPORAL_UI_URL: ${TEMPORAL_UI_URL:-http://127.0.0.1:8233}
