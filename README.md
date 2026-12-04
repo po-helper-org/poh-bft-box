@@ -1,3 +1,12 @@
+> **🗄 Репозиторий в архиве с 04.12.2026.** Коробка БФТ не запущена: юниты `poh-bft-mcp`, `poh-bft-worker`, `poh-bft-temporal` выключены; портал БФТ работает из poh-bft-portal/poh-cortex.
+>
+> **Куда смотреть теперь:**
+> - [poh-bft-writer](https://github.com/po-helper-org/poh-bft-writer) — навык и генератор БФТ
+> - [poh-widget-bft](https://github.com/po-helper-org/poh-widget-bft) — БФТ в Element
+> - [poh-cortex](https://github.com/po-helper-org/poh-cortex) — Кортекс и портал БФТ
+>
+> Реестр архивных репозиториев и причин — server-infra `docs/REPOSITORIES.md`, раздел «Архив».
+
 # poh-bft-box — коробка БФТ
 
 Оркестратор подготовки бизнес-функциональных требований (БФТ). На вход — цель и бриф, на выход — пакет БФТ
